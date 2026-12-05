@@ -16,3 +16,6 @@ const app =
 
 export const auth = app ? getAuth(app) : null;
 export const provider = new GoogleAuthProvider();
+provider.setCustomParameters({
+  prompt: "select_account",
+});

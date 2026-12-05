@@ -49,7 +49,7 @@ export const ManagePropertyPages = ({
 
       if (error) {
         if (status === 401) {
-          window.location.href = "/login";
+          window.location.href = "/auth/login";
         }
         setFetchError(`Error fetching listings (status ${status})`);
         setMyListings(null);
