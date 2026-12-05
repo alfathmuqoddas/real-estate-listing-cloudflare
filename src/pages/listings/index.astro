@@ -84,7 +84,7 @@ const {
                                     <FavoritesToggle client:load initialFavorite={!!item.favorites?.length} token={token ?? ""} propertyId={item.id ?? ""}/>
                             </div>
                             
-                            <div transition:name={`property-hero-${item.id}`}>
+                            <div>
                                 <CardCarousel client:idle images={item.images} />
                             </div>
 

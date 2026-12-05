@@ -75,15 +75,16 @@ const propertyFacts = [
             : 
                 <article>
                     {/* hero section */}
-                   <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-3 gap-2 rounded-2xl overflow-hidden" transition:name={`property-hero-${property.id}`}>
+                   {/* <div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-3 gap-2 rounded-2xl overflow-hidden" transition:name={`property-hero-${property.id}`}> */}
+                   <div class="rounded-2xl overflow-hidden">
 
                     {/* 🔥 Main carousel (dominant) */}
-                    <div class="md:col-span-3 md:row-span-3">
-                        <CardCarousel client:idle images={property.images} />
+                    {/* <div class="md:col-span-3 md:row-span-3"> */}
+                        <CardCarousel client:idle images={property?.images} />
                     </div>
 
                     {/* 📸 Supporting images */}
-                    {
+                    {/* {
                         property.images.slice(1, 4).map((img) => (
                         <figure class="hidden md:block col-span-1 h-full">
                             <img
@@ -95,8 +96,8 @@ const propertyFacts = [
                             />
                         </figure>
                         ))
-                    }
-                    </div>
+                    } */}
+                    {/* </div> */}
 
                     <section class="flex flex-col md:flex-row gap-4 mt-4">
 
