@@ -71,89 +71,87 @@ export const FilterModal = ({ initialQuery }: { initialQuery: any }) => {
             <Funnel />
           </Button>
         }
-      ></DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
+      />
+      <DialogContent className="flex max-h-[90dvh] flex-col gap-0 sm:max-w-lg">
+        <DialogHeader className="shrink-0 border-b pb-4">
           <DialogTitle>Filter</DialogTitle>
         </DialogHeader>
 
-        <FilterGroup
-          label="Property Type"
-          name="type"
-          current={filters.type}
-          values={["rumah", "apartemen"]}
-          handleChange={handleChange}
-        />
+        <div className="min-h-0 flex-1 overflow-y-auto py-4">
+          <div className="flex flex-col gap-4">
+            <FilterGroup
+              label="Property Type"
+              name="type"
+              current={filters.type}
+              values={["rumah", "apartemen"]}
+              handleChange={handleChange}
+            />
 
-        <FilterGroup
-          label="Sell or Rent"
-          name="listingType"
-          current={filters.listingType}
-          values={["sell", "rent"]}
-          handleChange={handleChange}
-        />
+            <FilterGroup
+              label="Sell or Rent"
+              name="listingType"
+              current={filters.listingType}
+              values={["sell", "rent"]}
+              handleChange={handleChange}
+            />
 
-        <FilterGroup
-          label="Bedrooms"
-          name="bedrooms"
-          current={filters.bedrooms}
-          values={["any", "1", "2", "3", "+4"]}
-          handleChange={handleChange}
-        />
+            <FilterGroup
+              label="Bedrooms"
+              name="bedrooms"
+              current={filters.bedrooms}
+              values={["any", "1", "2", "3", "+4"]}
+              handleChange={handleChange}
+            />
 
-        <RangeFilter
-          label="Price"
-          minKey="minPrice"
-          maxKey="maxPrice"
-          minValue={filters.minPrice}
-          maxValue={filters.maxPrice}
-          onChange={handleChange}
-        />
+            <RangeFilter
+              label="Price"
+              minKey="minPrice"
+              maxKey="maxPrice"
+              minValue={filters.minPrice}
+              maxValue={filters.maxPrice}
+              onChange={handleChange}
+            />
 
-        <RangeFilter
-          label="Floor Area"
-          minKey="minFloorSize"
-          maxKey="maxFloorSize"
-          minValue={filters.minFloorSize}
-          maxValue={filters.maxFloorSize}
-          onChange={handleChange}
-        />
+            <RangeFilter
+              label="Floor Area"
+              minKey="minFloorSize"
+              maxKey="maxFloorSize"
+              minValue={filters.minFloorSize}
+              maxValue={filters.maxFloorSize}
+              onChange={handleChange}
+            />
 
-        <RangeFilter
-          label="Land Area"
-          minKey="minLotSize"
-          maxKey="maxLotSize"
-          minValue={filters.minLotSize}
-          maxValue={filters.maxLotSize}
-          onChange={handleChange}
-        />
+            <RangeFilter
+              label="Land Area"
+              minKey="minLotSize"
+              maxKey="maxLotSize"
+              minValue={filters.minLotSize}
+              maxValue={filters.maxLotSize}
+              onChange={handleChange}
+            />
 
-        <FilterGroup
-          label="Bedrooms"
-          name="bedrooms"
-          current={filters.bedrooms}
-          values={["any", "1", "2", "3", "+4"]}
-          handleChange={handleChange}
-        />
-
-        {/* Bathroom Filter */}
-        <FilterGroup
-          label="Bathrooms"
-          name="bathrooms"
-          current={filters.bathrooms}
-          values={["any", "1", "2", "3", "+4"]}
-          handleChange={handleChange}
-        />
-
-        <div>
-          <Button onClick={handleClear} variant="outline">
-            Reset
-          </Button>
+            {/* Duplicate Bedrooms removed or kept if intentional */}
+            <FilterGroup
+              label="Bathrooms"
+              name="bathrooms"
+              current={filters.bathrooms}
+              values={["any", "1", "2", "3", "+4"]}
+              handleChange={handleChange}
+            />
+          </div>
         </div>
 
-        <DialogFooter>
-          <DialogClose render={<Button variant="outline">Cancel</Button>} />
-          <Button onClick={handleSubmit}>Apply Filters</Button>
+        <DialogFooter className="shrink-0 flex-row items-center justify-between gap-2 border-t">
+          <Button type="button" onClick={handleClear} variant="ghost">
+            Reset
+          </Button>
+
+          <div className="flex items-center gap-2">
+            <DialogClose render={<Button variant="outline">Cancel</Button>} />
+            <Button type="button" onClick={handleSubmit}>
+              Apply Filters
+            </Button>
+          </div>
         </DialogFooter>
       </DialogContent>
     </Dialog>

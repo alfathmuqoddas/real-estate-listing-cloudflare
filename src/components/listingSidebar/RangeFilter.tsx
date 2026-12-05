@@ -20,7 +20,7 @@ export const RangeFilter = ({
 }: RangeFilterProps) => {
   return (
     <div className="flex flex-col gap-2">
-      <FieldGroup className="grid max-w-sm grid-cols-2 gap-1">
+      <FieldGroup className="grid w-full grid-cols-2 gap-1">
         <Field>
           <FieldLabel htmlFor={`filter-${minKey}`}>Min {label}</FieldLabel>
           <Input
